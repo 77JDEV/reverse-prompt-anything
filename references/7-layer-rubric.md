@@ -30,6 +30,10 @@
 ---
 
 ## 3. 재질 & 표면 마감 판별 단서
+- **⚠️ 매체 경계 절대 규칙 (2D 선화 vs 3D CG 렌더 혼동 금지)**:
+  - 원본에 잉크/연필 외곽선(lineart)과 붓터치가 없다면 **절대 `digital painting`, `painted`, `illustration`을 쓰지 않는다** (쓰는 순간 2D 애니메이션 선화로 뭉개짐).
+  - 대신 `3D CG studio render, matte porcelain-smooth figurine / stylized 3D sculpt, Octane Render / Unreal Engine 5, deep smooth ambient occlusion, zero 2D lineart, zero brush strokes`로 명시한다.
+- **⚠️ 좌우 방향 고정 규칙**: 비대칭 요소(귀·헤어핀·매력점·소품·광원)는 모호한 `left/right` 대신 반드시 **`viewer's left` / `viewer's right`** 로 적는다.
 - **실사 피부**: 모공·솜털·잔머리·자연 유분기 → `natural skin pores, subtle peach fuzz, stray hairs, natural skin sheen, micro imperfections`
 - **3D 디자이너 토이/바이닐**: 모공 없이 매끄럽고 은은한 반광 → `smooth matte vinyl-like stylized skin, subtle micro-texture, no pores, soft rounded edges`
 - **3D 매트 클레이**: 빛 반사 거의 없고 부드러운 점토 질감 → `matte clay material, plump rounded geometry, soft ambient occlusion`
