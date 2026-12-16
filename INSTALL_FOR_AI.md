@@ -71,7 +71,8 @@ python scripts/analyze_image.py path/to/reference.png   # run from the skill fol
 
 1. Restart the agent (or open a new session) so it rescans skills.
 2. Attach any image and say **"reverse-prompt-anything: extract the prompt from this image"**.
-3. The agent should return a 7-layer diagnosis, a Clone prompt (65–130 words), a Template prompt with `[SUBJECT]`/`[TEXT]`/`[COLOR]` slots, and tool-specific versions — not a one-line caption.
+3. The agent should return the v1.1 5-block output — Diagnosis & Essence Lock (medium mix ratio + 3 signature anchors), a Clone prompt (65–130 words), a Template prompt with `[SUBJECT]`/`[TEXT]`/`[COLOR]` slots, tool-specific notes, and a 5-point Guardrail — not a one-line caption.
+4. Optional checks: a 2.5D/anime image should get a "not a photograph" lead in the prompt; a screenshot with app buttons should get `no UI buttons, no search icon, no text` in the negatives.
 
 If nothing happens, check that `SKILL.md` sits directly inside `reverse-prompt-anything/` (not `reverse-prompt-anything/reverse-prompt-anything/`).
 
@@ -94,5 +95,5 @@ If nothing happens, check that `SKILL.md` sits directly inside `reverse-prompt-a
   - Cursor → `.cursor/rules/reverse-prompt-anything.mdc`에서 `SKILL.md`를 읽게 연결
   - Gemini 앱 → 스킬 → 만들기 → 업로드하기 → 폴더로 올리고 `@reverse-prompt-anything`
 - **정량 분석(선택)**: `pip install pillow` 후 `python scripts/analyze_image.py "이미지경로.png"`. 없어도 스킬은 동작해요.
-- **확인**: 새 세션에서 이미지를 붙이고 "reverse-prompt-anything: 이 이미지 프롬프트 뽑아줘" → 7층 진단 + 재현본 + 가변 템플릿 + 툴별 버전이 나오면 성공.
+- **확인**: 새 세션에서 이미지를 붙이고 "reverse-prompt-anything: 이 이미지 프롬프트 뽑아줘" → v1.1 5블록(진단·본질 고정 / 재현본 / 가변 템플릿 / 툴별 노트 / 가드레일)이 나오면 성공.
 - **업데이트**: `git -C <스킬폴더>/reverse-prompt-anything pull` · **삭제**: 폴더 삭제.

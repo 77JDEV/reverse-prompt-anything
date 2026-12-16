@@ -8,6 +8,14 @@ Drop any image — a portrait, 3D glass typography, product photo, isometric dio
 2. **Clone Prompt** (65–130 words, production-grade detail reproducing mood, lighting, and micro-texture)
 3. **Parameterized Template** (`[SUBJECT]`, `[TEXT]`, `[COLOR]`, `[MATERIAL]` slots for unlimited remixing)
 4. **Tool-Specific Settings** (NanoBanana / Gemini Image, ChatGPT Image, Midjourney, Flux / ComfyUI)
+5. **Drift-Prevention Guardrail** (5-point exit check: no unwanted skin pores, no missing signature anchors, no UI/text artifacts)
+
+### What's new in v1.1
+
+- **4-stage pipeline**: local measurement → **Essence & Signature Anchor Lock** (declares a medium mix ratio such as `2.5D anime-doll (7) : CG lighting (3)` and locks 3 must-keep visual traits) → 7-layer deconstruction → synthesis.
+- **2.5D photorealism brake**: stylized or 2.5D references with strong sunlight or skin/fabric micro-detail get an explicit "not a photograph" lead, so NanoBanana / GPT Image stop drifting into live-action.
+- **UI contamination guard**: screenshots with app/web overlays (search buttons, edit tags, zoom icons) get `no UI buttons, no search icon, no text, no watermark` in both the prompt and the negatives, plus advice to generate from text instead of Img2Img.
+- **5-block output**: Diagnosis & Essence Lock / Clone / Template / Tool Notes / Guardrail.
 
 > 한국어 안내: [README.ko.md](README.ko.md) | Companion project: [brief-anything](https://github.com/77JDEV/brief-anything)
 
